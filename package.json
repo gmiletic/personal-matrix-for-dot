@@ -1,0 +1,14 @@
+{
+  "name": "personal-matrix-kit",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --test && node scripts/test.mjs"
+  },
+  "license": "MIT",
+  "version": "0.1.0"
+}

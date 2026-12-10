@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Personal Matrix</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="workbench.js"></script><script defer src="map-notes.js"></script><script defer src="priority-gate.js"></script><script defer src="telemetry.js"></script><script defer src="finance.js"></script><script defer src="children.js"></script><script defer src="shopping-catalog.js"></script></head><body>
+<header><div class="brand">PERSONAL <strong>MATRIX</strong></div></header><nav aria-label="Personal Matrix pages"><a href="#PRIORITY_GATE" id="nav-priority-gate">Priority Gate</a><a href="#WORKBENCH" id="nav-workbench">Workbench</a><a href="#STANDBY" id="nav-standby">Standby</a><a href="#ARCHIVE" id="nav-archive">Archive</a><a href="#TELEMETRY" id="nav-telemetry">Telemetry</a><a href="#FINANCE" id="nav-finance" hidden data-optional="FINANCE">Finance</a><a href="#SHOPPING_OPEN" id="nav-shopping">Shopping</a><a href="#BODY_MAP" data-page="BODY_MAP" data-optional="BODY_MAP" hidden>Body</a><a href="#SPACE_MAP" data-page="SPACE_MAP" data-optional="SPACE_MAP" hidden>Space</a><a href="#VEHICLE_MAP" data-page="VEHICLE_MAP" data-optional="VEHICLE_MAP" hidden>Vehicle</a><a href="#PROJECT_MAP" data-page="PROJECT_MAP" data-optional="PROJECT_MAP" hidden>Project</a><a href="#SYSTEM_MAP" data-page="SYSTEM_MAP" data-optional="SYSTEM_MAP" hidden>System</a><a href="#ARCHITECTURE_MAP" data-page="ARCHITECTURE_MAP" data-optional="ARCHITECTURE_MAP" hidden>Architecture</a><a href="#FAMILY" data-page="FAMILY" data-optional="FAMILY" hidden>Family</a></nav><main><section id="finance-page" hidden aria-labelledby="finance-title">
+<div class="intro"><p>PERSONAL / MONTHLY BUDGET</p><h1 id="finance-title">Finance</h1><p class="hint">Manual entries in EUR. No bank connection.</p></div>
+<section id="finance-account-card" class="finance-account" aria-labelledby="finance-account-title">
+<div class="catalog-header"><div><h2 id="finance-account-title">Account balance</h2><p class="hint" id="finance-account-date">No balance recorded.</p></div><strong id="finance-account-value">–</strong></div>
+<p class="hint">Manual snapshots, separate from monthly income and expenses.</p>
+<details id="finance-account-history" hidden><summary>Balance history for selected month</summary><ul id="finance-account-days"></ul></details>
+<details id="finance-account-edit"><summary>Record balance</summary><form id="finance-account-form" class="finance-form">
+<label>Date <input name="day" type="date" required></label>
+<label>Balance (EUR) <input name="amount" inputmode="decimal" maxlength="12" required placeholder="0.00"></label>
+<div class="wb-toolbar"><button class="wb-action" type="submit">Save balance</button></div>
+</form></details>
+<p class="hint" id="finance-account-status" role="status"></p>
+</section>
+<div class="telemetry-controls"><label>Month <input id="finance-month" type="month" required></label><button class="wb-action" type="button" id="finance-refresh">Refresh</button></div>
+<div class="wb-score finance-score" aria-label="Monthly totals" aria-live="polite">
+<div><strong id="finance-income">–</strong><span>INCOME</span></div>
+<div><strong id="finance-expense">–</strong><span>EXPENSES</span></div>
+<div><strong id="finance-balance">–</strong><span>MONTHLY NET</span></div>
+</div>
+<p class="hint" id="finance-regular"></p>
+<button class="wb-action" type="button" id="finance-add" disabled>+ Add entry</button>
+<form id="finance-form" class="finance-form" hidden>
+<label>Description <input name="label" maxlength="120" required placeholder="e.g. Electricity"></label>
+<label>Amount (EUR) <input name="amount" inputmode="decimal" maxlength="12" required placeholder="0.00"></label>
+<label>Type <select name="direction"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+<label>Category <select name="category"><option value="utilities">Utilities</option><option value="subscriptions">Subscriptions</option><option value="salary">Salary</option><option value="housing">Housing</option><option value="food">Food</option><option value="transport">Transport</option><option value="other">Other</option></select></label>
+<label>Frequency <select name="frequency"><option value="regular">Regular</option><option value="one-off">One-off</option></select></label>
+<div class="wb-toolbar"><button class="wb-action" type="submit">Save entry</button><button class="wb-action" id="finance-cancel" type="button">Cancel</button><button class="wb-action map-note-delete" id="finance-delete" type="button" hidden>Delete</button></div>
+</form>
+<p class="hint" id="finance-status" role="status"></p><div id="finance-items" class="finance-items"></div>
+</section><section id="telemetry-page" hidden aria-labelledby="telemetry-title">
+<div class="intro"><p>WORKBENCH / DAILY TOTALS</p><h1 id="telemetry-title">Telemetry</h1><p class="hint">Completed Priority and Tasks by date · UTC</p></div>
+<div class="wb-score telemetry-score" aria-label="Completed today" aria-live="polite">
+<div><strong id="telemetry-today-priority">–</strong><span>PRIORITY TODAY</span></div>
+<div><strong id="telemetry-today-aapm">–</strong><span>TASKS TODAY</span></div>
+</div>
+<div class="telemetry-controls"><label>Range <select id="telemetry-range"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option><option value="90">90 days</option></select></label><button class="wb-action" type="button" id="telemetry-refresh">Refresh</button></div>
+<p class="hint" id="telemetry-status" role="status"></p>
+<div class="telemetry-wrap"><table class="telemetry-table"><caption>Recorded completions by day</caption><thead><tr><th scope="col">Date</th><th scope="col">Priority</th><th scope="col">Tasks</th><th scope="col">Total</th></tr></thead><tbody id="telemetry-items"></tbody></table></div>
+<p class="hint" id="telemetry-unknown" hidden></p>
+</section><section id="priority-gate" hidden><div class="intro"><p>PLANNING / DOT</p><h1>Priority Gate</h1><p class="hint" id="gate-meta" role="status">Loading…</p></div><div class="gate-table-wrap"><table class="gate-table"><caption>Suggested order, based on the latest review</caption><thead><tr><th scope="col">Front</th><th scope="col">Next step</th><th scope="col">Why now</th></tr></thead><tbody id="gate-items"></tbody></table></div></section><section id="workspace-page" hidden><div class="workspace-head"><div class="intro"><p>WORKSPACE / D1</p><h1 id="workspace-title">Workbench</h1><p class="hint" id="workspace-meta">Loading…</p></div><button class="wb-action" id="workspace-refresh" type="button">Refresh</button></div><div class="wb-toolbar"><button class="wb-action" id="workspace-add" type="button" aria-expanded="false" aria-controls="workspace-create">+ Add task</button><button class="wb-action wb-trash" id="workspace-delete" type="button" title="Delete selected task" aria-label="Delete selected task" disabled><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V3h8v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg></button></div><form class="wb-add" id="workspace-create" hidden>
+<label><span id="workspace-item-label">Task</span><input name="title" maxlength="1000" required placeholder="What needs doing?"></label>
+<label id="workspace-owner">Owner <small>(optional)</small><input name="owner" maxlength="200"></label>
+<label id="workspace-target">List<select name="kind"><option value="priority">Priority</option><option value="aapm">Tasks</option></select></label>
+<button class="wb-action" type="submit">Save task</button></form><dialog class="wb-delete-dialog" id="workspace-confirm" aria-labelledby="workspace-confirm-title"><form method="dialog"><h2 id="workspace-confirm-title">Delete task?</h2><p id="workspace-delete-name"></p><p>This removes the task from Personal Matrix only.</p><div class="wb-toolbar"><button class="wb-action" value="cancel" autofocus>Cancel</button><button class="wb-action wb-trash" value="delete">Delete task</button></div></form></dialog><div class="wb-score" id="workspace-score" aria-label="Today's Workbench totals" aria-live="polite" hidden><div class="wb-score-open"><strong id="score-open">–</strong><span>OPEN</span></div><div class="wb-score-done"><strong id="score-done">–</strong><span>DONE TODAY</span></div></div><p id="workspace-message" role="status" aria-live="polite"></p><div id="workspace-lists"></div>
+<section id="shop-catalog" hidden aria-labelledby="shop-catalog-heading">
+<div class="catalog-header"><div><h2 id="shop-catalog-heading">Shopping catalog</h2><p class="hint">Tap a product to add it to your list above.</p></div><button id="catalog-new" class="wb-action" type="button" aria-controls="catalog-form" aria-expanded="false">+ Add to catalog</button></div>
+<label class="catalog-search">Find a product <input id="catalog-search" type="search" placeholder="Search catalog" autocomplete="off"></label>
+<form id="catalog-form" class="finance-form" hidden>
+<label>Product <input id="catalog-title" required maxlength="120"></label>
+<label>Category <select id="catalog-category"><option value="produce">Produce</option><option value="bread">Bread &amp; bakery</option><option value="fridge">Fridge</option><option value="pantry">Pantry</option><option value="frozen">Frozen</option><option value="drinks">Drinks</option><option value="home">Home</option><option value="other" selected>Other</option></select></label>
+<div class="wb-toolbar"><button class="wb-action" type="submit">Save product</button><button class="wb-action" type="button" id="catalog-cancel">Cancel</button></div>
+</form>
+<p id="catalog-status" class="hint" role="status" aria-live="polite"></p><div id="catalog-items"></div>
+</section>
+</section><section id="tab-page" hidden><div id="body-note-controls" hidden></div><div class="intro"><p>PERSONAL / MAP</p><h1 id="tab-title">Points</h1><div id="map-note-toolbar" class="map-note-toolbar" hidden><button type="button" class="wb-action" id="map-note-add" aria-pressed="false">+ Add point</button><span id="map-note-status" role="status" aria-live="polite"></span></div></div><div class="layout" data-panel="BODY_MAP" hidden><section class="map note-surface" data-note-map="body" aria-label="Body map"><img src="body-map.svg" alt="Synthetic body outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><div class="layout" data-panel="SPACE_MAP" hidden><section class="map note-surface" data-note-map="space" aria-label="Space map"><img src="space-map.svg" alt="Synthetic space outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><div class="layout" data-panel="VEHICLE_MAP" hidden><section class="map note-surface" data-note-map="vehicle" aria-label="Vehicle map"><img src="vehicle-map.svg" alt="Synthetic vehicle outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><div class="layout" data-panel="PROJECT_MAP" hidden><section class="map note-surface" data-note-map="project" aria-label="Project map"><img src="project-map.svg" alt="Synthetic project outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><div class="layout" data-panel="SYSTEM_MAP" hidden><section class="map note-surface" data-note-map="system" aria-label="System map"><img src="system-map.svg" alt="Synthetic system outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><div class="layout" data-panel="ARCHITECTURE_MAP" hidden><section class="map note-surface" data-note-map="architecture" aria-label="Architecture map"><img src="architecture-map.svg" alt="Synthetic architecture outline"></section><aside><div class="kicker">NOTES</div><p>Hover to preview a point. Tap to open or edit.</p></aside></div><section id="children-page" data-panel="FAMILY" hidden aria-label="Family">
+<div class="wb-toolbar"><button type="button" class="wb-action" id="children-add">+ Add item</button><button type="button" class="wb-action" id="children-refresh">Refresh</button></div>
+<form id="children-form" class="finance-form" hidden>
+<label>Person <select id="children-person"><option>Person A</option><option>Person B</option><option>Family</option></select></label>
+<label>Title <input id="children-title" required maxlength="180"></label>
+<label>Notes <input id="children-note" maxlength="1200"></label>
+<div class="wb-toolbar"><button type="submit" class="wb-action">Save</button><button type="button" class="wb-action" id="children-cancel">Cancel</button></div>
+</form>
+<p class="hint" id="children-status" role="status"></p><div id="children-items" class="finance-items"></div>
+</section>
+</section></main></body></html>

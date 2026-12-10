@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS matrix_finance_balance (
+  day TEXT PRIMARY KEY NOT NULL CHECK(length(day)=10),
+  cents INTEGER NOT NULL CHECK(cents BETWEEN -100000000 AND 100000000),
+  recorded_at TEXT NOT NULL
+);

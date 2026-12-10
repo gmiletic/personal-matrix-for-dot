@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.openai/hosting.json
+.env*
+*.db
+*.sqlite*
