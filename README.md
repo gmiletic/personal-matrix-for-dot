@@ -2,7 +2,7 @@
 
 Give this kit to your Dot. The Dot builds a private Matrix using its own authorized context. The human receives a useful first version, not a questionnaire or a copy of someone else's dashboard.
 
-This is a **private pilot kit, not an installed ChatGPT plugin or a published release**. Start with [START-HERE.md](START-HERE.md).
+This is a **public pilot source kit for building a private Personal Matrix**. It is not a preinstalled ChatGPT plugin. The receiving account must have access to Sites and the new Site’s MCP tools. Start with [START-HERE.md](START-HERE.md), or share the [pinned v0.1.0 pilot instructions](https://github.com/gmiletic/personal-matrix-for-dot/blob/v0.1.0/START-HERE.md).
 
 ## Included
 
